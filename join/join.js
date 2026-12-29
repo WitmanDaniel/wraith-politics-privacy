@@ -1,25 +1,38 @@
-const el = id => document.getElementById(id);
-const es = navigator.language.toLowerCase().startsWith('es');
-document.documentElement.lang = es ? 'es' : 'en';
-const t = (a,b) => es ? a : b;
-el('play').textContent = t('Ver en Google Play','View on Google Play');
-const code = location.hash.slice(1).toUpperCase();
-if (/^[A-HJ-NP-Z2-9]{8}$/.test(code)) {
-  el('label').textContent = t('Código de sala','Room code');
-  el('code').textContent = code;
-  el('launch').textContent = t('Abrir WRAITH','Open WRAITH');
-  el('launch').href = 'wraith://join/' + code;
-  el('note').textContent = t('Confirma en el juego para entrar. Si no se abre, copia el código y pégalo en Jugar online › Internet › Unirse.', 'Confirm in the game to join. If it doesn’t open, copy the code into Play online › Internet › Join.');
-  el('copy').textContent = t('Copiar código','Copy code');
-  el('copy').onclick = async () => {
+(() => {
+  const el = id => document.getElementById(id);
+  const valid = code => /^[A-HJ-NP-Z2-9]{8}$/.test(code);
+  let code = '';
+  function update() {
+    const raw = location.hash.slice(1).toUpperCase();
+    code = valid(raw) ? raw : '';
+    el('room').hidden = !code;
+    el('code-form').hidden = Boolean(code);
+    el('code').textContent = code;
+    el('entry-error').textContent = raw && !code ? window.ramsox.t('Este enlace no contiene un código válido. Pide una invitación nueva.', 'This link has an invalid code. Ask for a new invitation.') : '';
+    el('status').textContent = '';
+    if (code) el('launch').href = 'wraith://join/' + code;
+    else el('launch').removeAttribute('href');
+  }
+  el('code-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const candidate = el('entry').value.trim().toUpperCase();
+    if (valid(candidate)) location.hash = candidate;
+  });
+  el('copy').addEventListener('click', async () => {
+    if (!code) return;
     try {
       await navigator.clipboard.writeText(code);
-      el('copy').textContent = t('Código copiado','Code copied');
+      el('status').textContent = window.ramsox.t('Código copiado. Nos vemos abajo.', 'Code copied. See you down there.');
     } catch {
-      el('copy').textContent = t('Mantén pulsado el código para copiarlo','Press and hold the code to copy it');
+      const range = document.createRange();
+      range.selectNodeContents(el('code'));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      el('status').textContent = window.ramsox.t('Mantén pulsado el código para copiarlo.', 'Press and hold the code to copy it.');
     }
-  };
-  el('room').hidden = false;
-} else {
-  el('note').textContent = t('Abre el enlace completo que compartió tu compañero para entrar a su sala.', 'Open the full invitation link from your teammate to join their room.');
-}
+  });
+  window.addEventListener('hashchange', update);
+  document.addEventListener('ramsox-language', update);
+  update();
+})();

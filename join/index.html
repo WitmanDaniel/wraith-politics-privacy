@@ -1,33 +1,24 @@
 <!doctype html>
-<html lang="es">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#0a080e">
-<meta property="og:image" content="https://witmandaniel.github.io/wraith-politics-privacy/join/eye.png">
-<meta property="og:title" content="WRAITH · RAMSOX STUDIOS">
-<title>WRAITH · RAMSOX STUDIOS</title>
-<link rel="icon" href="./icon.png">
-<style>
-*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at top,#39211e,transparent 65%),#0a080e;color:#ffebce;display:grid;place-items:center;font:1rem/1.5 system-ui,sans-serif;text-align:center}
-main{max-width:32rem;width:100%;padding:1.6rem 1.4rem}img{display:block;width:100%;height:auto;image-rendering:pixelated;mask-image:radial-gradient(ellipse 64% 63%,black 48%,transparent 86%)}h1{margin:-.3em 0 .45em;position:relative;font:900 clamp(2.8rem,12vw,4.3rem)/1 monospace;letter-spacing:.09em;text-shadow:3px 3px #9d4129}
-h2,footer{font:bold .87rem monospace;letter-spacing:.16em;text-transform:uppercase;color:#efb87d}
-p{color:#deccbb;margin:1rem auto;max-width:24rem}a,button{color:#f9bf80;text-underline-offset:.3em}button{display:block;background:transparent;border:0;cursor:pointer;margin:auto;padding:.65rem;font:inherit;text-decoration:underline}strong{display:block;letter-spacing:.1em;font:bold 2rem monospace;user-select:all}
-#launch{display:block;background:#ffca81;color:#201319;padding:.85rem;text-decoration:none;font-weight:800;box-shadow:0 4px #a45c31;margin:1rem auto;max-width:21rem}footer{border-top:1px solid #493331;margin-top:2rem;padding-top:1.25rem;color:#b09486;font-size:.8rem}
-</style>
-<main>
-<img src="./eye.png" width="1024" height="500" alt="">
-<h1>WRAITH</h1>
-<section id="room" hidden>
-<h2 id="label">Código de sala</h2>
-<strong id="code"></strong>
-<button id="copy" aria-live="polite">Copiar código</button>
-<a id="launch">Abrir WRAITH</a>
-</section>
-<p id="note">Abre el enlace completo que compartió tu compañero para entrar a su sala.</p>
-<a id="play" href="https://play.google.com/store/apps/details?id=com.wsald.wraith">Ver en Google Play</a>
-<footer>RAMSOX STUDIOS</footer>
-</main>
-<script src="./join.js"></script>
-</html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100e15"><meta name="referrer" content="no-referrer"><title>WRAITH · Invitación a una sala · RAMSOX STUDIOS</title><meta name="description" content="Tu equipo te espera. Abre WRAITH o copia el código de sala para jugar con tus amigos."><link rel="canonical" href="https://ramsoxstudios.top/join/"><meta property="og:title" content="WRAITH · Invitación a una sala · RAMSOX STUDIOS"><meta property="og:description" content="Tu equipo te espera. Abre WRAITH o copia el código de sala para jugar con tus amigos."><meta property="og:type" content="website"><meta property="og:url" content="https://ramsoxstudios.top/join/"><meta property="og:image" content="https://ramsoxstudios.top/assets/social.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/ram.png"><link rel="preload" as="font" type="font/ttf" href="/assets/wraith-ui.ttf" crossorigin><link rel="stylesheet" href="/assets/site.css"><meta name="robots" content="noindex"></head><body class="invitation-page">
+<img class="invite-backdrop" src="/assets/tunnel.webp" width="1600" height="900" alt="" aria-hidden="true"><a class="skip" href="#main" data-es="Ir al contenido" data-en="Skip to content">Ir al contenido</a>
+<header class="site-header wrap">
+<a class="brand" href="/" aria-label="RAMSOX STUDIOS"><img src="/assets/ram.png" width="51" height="51" alt=""><span>RAMSOX<small>STUDIOS</small></span></a>
+<nav class="site-nav" aria-label="Principal">
+<a href="/#juegos" data-es="Juegos" data-en="Games">Juegos</a>
+<a class="desktop-nav" href="/#estudio" data-es="El estudio" data-en="The studio">El estudio</a>
+<a class="desktop-nav" href="/#soporte" data-es="Soporte" data-en="Support">Soporte</a>
+<div class="languages" role="group" aria-label="Language"><button type="button" data-language="es" aria-pressed="true" aria-label="Español">ES</button><button type="button" data-language="en" aria-pressed="false" aria-label="English">EN</button></div>
+</nav></header>
+<main id="main"><div class="invite-hero wrap site-enter">
+<section class="invite-copy"><a href="/wraith/"><img class="wraith-title" src="/assets/wraith.png" width="332" height="83" alt="WRAITH"></a><h1 data-es="No bajes solo." data-en="Don't descend alone.">No bajes solo.</h1><p data-es="Tu equipo te espera al otro lado. Lleva tu linterna. Y no pierdas de vista a tus amigos." data-en="Your team is waiting on the other side. Bring your flashlight. And keep an eye on your friends.">Tu equipo te espera al otro lado. Lleva tu linterna. Y no pierdas de vista a tus amigos.</p></section>
+<section class="room-card" aria-labelledby="ticket-title">
+<div class="ticket-head"><p><span data-es="Invitación a WRAITH" data-en="WRAITH invitation">Invitación a WRAITH</span><strong id="ticket-title" data-es="Hay sitio para ti." data-en="There's a spot for you.">Hay sitio para ti.</strong></p><img class="mark" src="/assets/ram.png" width="45" height="45" alt=""></div>
+<div id="room" hidden><p class="code-label" data-es="Código de sala" data-en="Room code">Código de sala</p><div id="code" class="code-display" aria-label="Room code"></div><a class="button primary" id="launch" data-es="Abrir WRAITH" data-en="Open WRAITH">Abrir WRAITH</a><button class="button mint" type="button" id="copy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 7h12v14H8zM16 7V3H4v14h4"/></svg><span data-es="Copiar código" data-en="Copy room code">Copiar código</span></button><p class="ticket-status" id="status" role="status" aria-live="polite"></p><p class="ticket-caption" data-es="Confirma la entrada dentro del juego. El anfitrión debe mantener la sala abierta." data-en="Confirm joining inside the game. The host needs to keep the room open.">Confirma la entrada dentro del juego. El anfitrión debe mantener la sala abierta.</p></div>
+<form id="code-form"><label for="entry" data-es="¿Te pasaron un código?" data-en="Got a room code?">¿Te pasaron un código?</label><input id="entry" class="entry-code" aria-describedby="entry-help" name="code" maxlength="8" minlength="8" pattern="[A-HJ-NP-Za-hj-np-z2-9]{8}" placeholder="XXXXXXXX" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" required><button type="submit" class="button primary" data-es="Usar este código" data-en="Use this code">Usar este código</button><p class="ticket-caption" id="entry-help" data-es="Pide a tu compañero el código de 8 caracteres o el enlace completo de su sala." data-en="Ask your teammate for the 8-character code or the full room invitation link.">Pide a tu compañero el código de 8 caracteres o el enlace completo de su sala.</p><p class="ticket-status" id="entry-error" role="status"></p></form>
+<noscript><p class="ticket-caption">Activa JavaScript para mostrar el código de esta invitación. También puedes copiar los 8 caracteres al final del enlace y pegarlos en WRAITH.</p></noscript>
+</section></div>
+<section class="invite-explanation wrap"><div><h2 data-es="¿No se abre el juego?" data-en="Game didn't open?">¿No se abre el juego?</h2><p data-es="Copia el código y entra en Jugar online, Internet, Unirse. Si abriste esta página dentro de WhatsApp, prueba abrirla en tu navegador." data-en="Copy the code, then choose Play online, Internet, Join. If you're viewing this inside WhatsApp, try opening it in your browser.">Copia el código y entra en Jugar online, Internet, Unirse. Si abriste esta página dentro de WhatsApp, prueba abrirla en tu navegador.</p></div><div><h2 data-es="¿Todavía no tienes WRAITH?" data-en="Don't have WRAITH yet?">¿Todavía no tienes WRAITH?</h2><p><span data-es="Consíguelo en Google Play y vuelve a esta invitación." data-en="Get it on Google Play, then come back to this invitation.">Consíguelo en Google Play y vuelve a esta invitación.</span> <a class="text-link" id="play" href="https://play.google.com/store/apps/details?id=com.wsald.wraith" data-es="Ver en Google Play" data-en="View on Google Play">Ver en Google Play</a></p></div></section>
+</main><footer class="site-footer wrap">
+<a class="brand" href="/" aria-label="RAMSOX STUDIOS"><img src="/assets/ram.png" width="34" height="34" alt=""><span>RAMSOX<small>STUDIOS</small></span></a>
+<nav aria-label="Información"><a href="/wraith/privacy/" data-es="Privacidad de WRAITH" data-en="WRAITH privacy">Privacidad de WRAITH</a><a href="/wraith/privacy/#condiciones-del-servicio" data-es="Condiciones" data-en="Terms">Condiciones</a><a href="mailto:ramsodev23@gmail.com" data-es="Contacto" data-en="Contact">Contacto</a></nav>
+</footer><script src="/assets/site.js"></script><script src="./join.js"></script></body></html>
